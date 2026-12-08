@@ -16,9 +16,16 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 
 <!-- Athletic typography: Bebas Neue for big display, Oswald for athletic mid-tier, Inter Tight for body, JetBrains Mono for tactical labels -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/* Self-hosted Latin subsets (variable weights): no third-party round trips before text paints */
+@font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/bebas-neue-400.woff2) format("woff2"); }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/oswald-var.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/inter-tight-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+</style>
 
 <style>
 /* =========================================================
@@ -1098,8 +1105,6 @@ body::before {
     text-align: center;
     letter-spacing: .12em;
   }
-}
-  .nav a { font-size: .78rem; }
 
   .hero-rail { display: none; }
   .scroll-cue { display: none; }
@@ -1596,7 +1601,8 @@ body::before {
   pointer-events: none;
   transition: opacity .4s ease;
   border-radius: 40px;
-  z-index: 4;
+  /* Above the followers mask, which only makes sense once the feed is drawn */
+  z-index: 7;
 }
 .fb-embed-loading.hidden { opacity: 0; pointer-events: none; }
 .fb-embed-loading svg { opacity: .4; }
@@ -1649,6 +1655,17 @@ body::before {
   z-index: 6;
   pointer-events: none;
 }
+
+/* Hero copy is on screen at load: paint it immediately (no JS wait, no fade
+   from invisible) and let it settle into place instead. */
+.page-hero .reveal { opacity: 1; transform: none; transition: none; animation: heroSettle .8s var(--ease) both; }
+@keyframes heroSettle { from { transform: translateY(18px); } to { transform: none; } }
+
+/* Mid-width desktop: keep the full nav on one line */
+@media (min-width: 821px) and (max-width: 1180px) {
+  .nav { gap: 1.5rem; }
+  .nav a, .nav-cta { font-size: .88rem; }
+}
 </style>
 </head>
 
@@ -1698,6 +1715,9 @@ body::before {
            poster="assets/img/hero-poster.jpg"
            disablepictureinpicture disableremoteplayback
            onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='grid';">
+      <!-- Portrait screens only ever show a narrow strip of the 16:9 video, so
+           they get a 480x720 cut of that same strip (same framing, half the bytes). -->
+      <source src="assets/video/hero-mobile.mp4" type="video/mp4" media="(max-aspect-ratio: 2/3)" />
       <source src="assets/video/hero.mp4"  type="video/mp4" />
     </video>
     <div class="placeholder" id="heroFallback" style="display:none;" aria-hidden="true"></div>
@@ -1734,19 +1754,19 @@ body::before {
 
       <div class="hero-stats">
         <div class="hero-stat">
-          <div class="num" data-count="500" data-suffix="+">0</div>
+          <div class="num" data-count="500" data-suffix="+">500+</div>
           <div class="lbl">Athletes Developed</div>
         </div>
         <div class="hero-stat">
-          <div class="num" data-count="65" data-suffix="">0</div>
+          <div class="num" data-count="65" data-suffix="">65</div>
           <div class="lbl">College Commits</div>
         </div>
         <div class="hero-stat">
-          <div class="num" data-count="365" data-suffix="">0</div>
+          <div class="num" data-count="365" data-suffix="">365</div>
           <div class="lbl">Days a Year</div>
         </div>
         <div class="hero-stat">
-          <div class="num" data-count="1" data-suffix="">0</div>
+          <div class="num" data-count="1" data-suffix="">1</div>
           <div class="lbl">Standard. Elite.</div>
         </div>
       </div>
@@ -1859,19 +1879,19 @@ body::before {
 <section class="stats">
   <div class="stats-grid">
     <div class="stat reveal">
-      <div class="stat-num"><span data-count="9" data-suffix="">0</span><span class="suffix">+</span></div>
+      <div class="stat-num"><span data-count="9" data-suffix="">9</span><span class="suffix">+</span></div>
       <div class="stat-label">Years Established</div>
     </div>
     <div class="stat reveal">
-      <div class="stat-num"><span data-count="65" data-suffix="">0</span><span class="suffix">+</span></div>
+      <div class="stat-num"><span data-count="65" data-suffix="">65</span><span class="suffix">+</span></div>
       <div class="stat-label">College Commits</div>
     </div>
     <div class="stat reveal">
-      <div class="stat-num"><span data-count="500" data-suffix="">0</span><span class="suffix">+</span></div>
+      <div class="stat-num"><span data-count="500" data-suffix="">500</span><span class="suffix">+</span></div>
       <div class="stat-label">Sessions Delivered</div>
     </div>
     <div class="stat reveal">
-      <div class="stat-num"><span data-count="6" data-suffix="">0</span><span class="suffix">d</span></div>
+      <div class="stat-num"><span data-count="6" data-suffix="">6</span><span class="suffix">d</span></div>
       <div class="stat-label">Per Week Training</div>
     </div>
   </div>
@@ -1981,8 +2001,10 @@ body::before {
 <section class="section events-home" id="events" style="background:var(--ink); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker">What's Coming Up</div>
-      <h2 class="display section-title">Upcoming <em>Events.</em></h2>
+      <div>
+        <div class="kicker" style="margin-bottom: 1.5rem;">What's Coming Up</div>
+        <h2 class="display section-title">Upcoming <em>Events.</em></h2>
+      </div>
     </div>
     <div id="homeEventsGrid"></div>
     <div style="margin-top:2.5rem; text-align:center;">
@@ -2164,7 +2186,7 @@ body::before {
         <h5>Connect</h5>
         <ul>
           <li><a href="https://www.instagram.com/frostelite2.0/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/FrostFastpitch" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/frostelite2.0" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="mailto:frostelitesports@gmail.com">Email</a></li>
         </ul>
       </div>
@@ -2243,7 +2265,14 @@ const countObs = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.5 });
-document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+// Real values live in the HTML (crawlers, no-JS, reduced motion); zero them
+// only when we are actually going to count up.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = '0' + (el.dataset.suffix || '');
+    countObs.observe(el);
+  });
+}
 
 // Program card mouse-follow glow
 document.querySelectorAll('.program').forEach(card => {
@@ -2298,7 +2327,9 @@ document.querySelectorAll('.program').forEach(card => {
   if (!grid) return;
   const show = upcoming.slice(0, 3);
   if (show.length === 0) {
-    grid.innerHTML = '<p style="font-family:var(--mono);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:2rem 0;">No upcoming events — check back soon.</p>';
+    // Nothing scheduled: drop the section from the homepage rather than show an
+    // empty block. It returns on its own once events-data.js has a future date.
+    document.getElementById('events')?.remove();
     return;
   }
 

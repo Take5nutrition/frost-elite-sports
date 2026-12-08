@@ -9,9 +9,16 @@
 <link rel="canonical" href="https://www.frostelitesports.com/book-an-appointment" />
 
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/* Self-hosted Latin subsets (variable weights): no third-party round trips before text paints */
+@font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/bebas-neue-400.woff2) format("woff2"); }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/oswald-var.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/inter-tight-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+</style>
 
 <style>
 :root {
@@ -488,14 +495,23 @@ body::before {
     text-align: center;
     letter-spacing: .12em;
   }
-}
-  .nav a { font-size: .78rem; }
   .step-item { grid-template-columns: 60px 1fr; gap: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   body::before { animation: none; }
+}
+
+/* Hero copy is on screen at load: paint it immediately (no JS wait, no fade
+   from invisible) and let it settle into place instead. */
+.page-hero .reveal { opacity: 1; transform: none; transition: none; animation: heroSettle .8s var(--ease) both; }
+@keyframes heroSettle { from { transform: translateY(18px); } to { transform: none; } }
+
+/* Mid-width desktop: keep the full nav on one line */
+@media (min-width: 821px) and (max-width: 1180px) {
+  .nav { gap: 1.5rem; }
+  .nav a, .nav-cta { font-size: .88rem; }
 }
 </style>
 </head>
@@ -626,7 +642,7 @@ body::before {
         <h5>Connect</h5>
         <ul>
           <li><a href="https://www.instagram.com/frostelite2.0/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/FrostFastpitch" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/frostelite2.0" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="mailto:frostelitesports@gmail.com">Email</a></li>
         </ul>
       </div>

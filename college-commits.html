@@ -9,9 +9,16 @@
 <link rel="canonical" href="https://www.frostelitesports.com/college-commits" />
 
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/* Self-hosted Latin subsets (variable weights): no third-party round trips before text paints */
+@font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/bebas-neue-400.woff2) format("woff2"); }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/oswald-var.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/inter-tight-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+</style>
 
 <style>
 :root {
@@ -326,6 +333,14 @@ body::before {
   line-height: 1.4;
 }
 
+/* Phones: two athletes per row instead of one full-screen card each */
+@media (max-width: 560px) {
+  .commits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commit-info { padding: .85rem .9rem 1rem; }
+  .commit-name { font-size: .95rem; letter-spacing: .03em; }
+  .commit-school { font-size: .58rem; letter-spacing: .1em; }
+}
+
 /* No results */
 .no-results {
   display: none;
@@ -423,8 +438,6 @@ body::before {
     text-align: center;
     letter-spacing: .12em;
   }
-}
-  .nav a { font-size: .78rem; }
   .search-controls { flex-direction: column; align-items: stretch; }
   .result-count { margin-left: 0; }
 }
@@ -432,6 +445,17 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   body::before { animation: none; }
+}
+
+/* Hero copy is on screen at load: paint it immediately (no JS wait, no fade
+   from invisible) and let it settle into place instead. */
+.page-hero .reveal { opacity: 1; transform: none; transition: none; animation: heroSettle .8s var(--ease) both; }
+@keyframes heroSettle { from { transform: translateY(18px); } to { transform: none; } }
+
+/* Mid-width desktop: keep the full nav on one line */
+@media (min-width: 821px) and (max-width: 1180px) {
+  .nav { gap: 1.5rem; }
+  .nav a, .nav-cta { font-size: .88rem; }
 }
 </style>
 </head>
@@ -561,7 +585,7 @@ body::before {
         <h5>Connect</h5>
         <ul>
           <li><a href="https://www.instagram.com/frostelite2.0/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/FrostFastpitch" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/frostelite2.0" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="mailto:frostelitesports@gmail.com">Email</a></li>
         </ul>
       </div>
@@ -672,6 +696,29 @@ schools.forEach(s => {
   schoolFilter.appendChild(opt);
 });
 
+// Roster photos come straight from each college's site, often as multi-MB
+// originals (some 5-7MB PNGs). Sidearm, the platform behind those sites, runs
+// an image resizer, so ask it for card-sized WebP instead. Plain photo URLs can
+// stay in the list above; this handles them and already-wrapped /convert links.
+const SIDEARM = 'https://images.sidearmdev.com/resize';
+const sourceUrl = (u) => {
+  try {
+    const p = new URL(u);
+    if (p.hostname === 'images.sidearmdev.com' && p.searchParams.get('url')) return p.searchParams.get('url');
+  } catch (e) {}
+  return u;
+};
+const sized = (u, w) => `${SIDEARM}?url=${encodeURIComponent(sourceUrl(u))}&width=${w}&type=webp`;
+const photoTag = (c) => {
+  const srcset = [320, 480, 720].map(w => `${sized(c.photo, w)} ${w}w`).join(', ');
+  // If the resizer is ever down, fall back to the original once, then give up.
+  return `<img src="${sized(c.photo, 480)}" srcset="${srcset}"
+    sizes="(max-width: 560px) 46vw, (max-width: 900px) 30vw, 260px"
+    alt="${c.name}" loading="lazy" decoding="async" width="480" height="640"
+    data-orig="${c.photo}"
+    onerror="if(this.dataset.orig){this.removeAttribute('srcset');this.src=this.dataset.orig;this.dataset.orig='';}else{this.remove();}" />`;
+};
+
 // Render cards
 const grid = document.getElementById('commitsGrid');
 commits.forEach(c => {
@@ -683,7 +730,7 @@ commits.forEach(c => {
   card.innerHTML = `
     <div class="commit-photo">
       <div class="commit-photo-placeholder"><svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" color="#38BDF8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-      ${c.photo ? `<img src="${c.photo}" alt="${c.name}" loading="lazy" onerror="this.remove();" />` : ``}
+      ${c.photo ? photoTag(c) : ``}
     </div>
     <div class="commit-info">
       <div class="commit-name">${c.name}</div>
