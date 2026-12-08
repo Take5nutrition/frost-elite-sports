@@ -4,11 +4,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#020617" />
-<title>About Our Program — Frost Elite Sports</title>
-<meta name="description" content="Frost Elite Sports delivers high-level training, competitive teams, and college prep support for athletes who want real development." />
+<title>About Our Softball &amp; Baseball Program | Frost Elite Sports</title>
+<meta name="description" content="How Frost Elite trains: position-specific hitting, pitching, catching and defense, club teams, and college recruiting prep in Damascus, Oregon. FAQ inside." />
 <link rel="canonical" href="https://www.frostelitesports.com/about-our-program" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 
-<link rel="icon" type="image/png" href="assets/img/favicon.png" />
+<!-- Link previews (Facebook, iMessage, X, Slack…) -->
+<meta property="og:site_name" content="Frost Elite Sports" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://www.frostelitesports.com/about-our-program" />
+<meta property="og:title" content="About Our Softball &amp; Baseball Program | Frost Elite Sports" />
+<meta property="og:description" content="How Frost Elite trains: position-specific hitting, pitching, catching and defense, club teams, and college recruiting prep in Damascus, Oregon. FAQ inside." />
+<meta property="og:image" content="https://www.frostelitesports.com/assets/img/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Frost Elite Sports: elite softball training and club teams in Damascus, Oregon" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/img/favicon.png" />
 <link rel="preload" href="/assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -709,6 +724,31 @@ body::before {
 
 /* Hero copy is on screen at load: paint it immediately (no JS wait, no fade
    from invisible) and let it settle into place instead. */
+/* ============== FAQ ============== */
+.faq-list { border-top: 1px solid var(--line-soft); }
+.faq-item { border-bottom: 1px solid var(--line-soft); }
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.6rem 0;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 {
+  font-family: var(--athletic); font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--bone); line-height: 1.3;
+  transition: color .2s var(--ease);
+}
+.faq-item summary:hover h3, .faq-item[open] summary h3 { color: var(--ice-soft); }
+.faq-item summary:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+.faq-icon { position: relative; flex: 0 0 18px; height: 18px; }
+.faq-icon::before, .faq-icon::after {
+  content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: var(--ice);
+  transition: transform .3s var(--ease);
+}
+.faq-icon::after { transform: rotate(90deg); }
+.faq-item[open] .faq-icon::after { transform: rotate(0deg); }
+.faq-item p { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 75ch; padding: 0 0 1.75rem; }
+
 .page-hero .reveal { opacity: 1; transform: none; transition: none; animation: heroSettle .8s var(--ease) both; }
 @keyframes heroSettle { from { transform: translateY(18px); } to { transform: none; } }
 
@@ -718,6 +758,332 @@ body::before {
   .nav a, .nav-cta { font-size: .88rem; }
 }
 </style>
+<!-- SEO:jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "SportsActivityLocation",
+    "SportsOrganization"
+   ],
+   "@id": "https://www.frostelitesports.com/#organization",
+   "name": "Frost Elite Sports",
+   "alternateName": [
+    "Frost Elite",
+    "Frost Elite Softball"
+   ],
+   "description": "Softball and baseball training facility and youth club softball organization in Damascus, Oregon, offering private and small-group lessons, 10U–18U club teams and college recruiting prep.",
+   "url": "https://www.frostelitesports.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.frostelitesports.com/assets/img/logo.png",
+    "width": 320,
+    "height": 176
+   },
+   "image": [
+    "https://www.frostelitesports.com/assets/img/og-image.jpg",
+    "https://www.frostelitesports.com/assets/img/hero-poster.jpg"
+   ],
+   "telephone": "+1-541-521-4224",
+   "email": "frostelitesports@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14041 SE Scooter Ln",
+    "addressLocality": "Damascus",
+    "addressRegion": "OR",
+    "postalCode": "97089",
+    "addressCountry": "US"
+   },
+   "hasMap": "https://www.google.com/maps?q=14041+SE+Scooter+Ln,+Damascus,+OR+97089",
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Damascus, Oregon"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Clackamas County, Oregon"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Portland metropolitan area"
+    }
+   ],
+   "sport": [
+    "Softball",
+    "Baseball"
+   ],
+   "founder": [
+    {
+     "@id": "https://www.frostelitesports.com/coaches#landon-frost"
+    },
+    {
+     "@id": "https://www.frostelitesports.com/coaches#samantha-frost"
+    }
+   ],
+   "sameAs": [
+    "https://www.facebook.com/frostelite2.0",
+    "https://www.instagram.com/frostelite2.0/"
+   ],
+   "knowsAbout": [
+    "Fastpitch softball",
+    "Softball hitting",
+    "Softball pitching",
+    "Catching",
+    "Infield and outfield defense",
+    "Baseball hitting",
+    "College softball recruiting"
+   ],
+   "potentialAction": {
+    "@type": "ReserveAction",
+    "name": "Book a training session",
+    "target": "https://square.site/book/42J5TM8P6DH5R/frost-elite-sports-damascus-or"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Training, teams and college prep",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/book-an-appointment",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Private and small-group hitting lessons",
+       "serviceType": "Softball and baseball hitting instruction",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/book-an-appointment",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Pitching lessons",
+       "serviceType": "Softball pitching instruction",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/book-an-appointment",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Catching lessons",
+       "serviceType": "Catcher instruction",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/book-an-appointment",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Defense and fielding lessons",
+       "serviceType": "Infield and outfield instruction",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/book-an-appointment",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Recruiting video sessions",
+       "serviceType": "College recruiting video",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/teams",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Youth club softball teams (10U–18U)",
+       "serviceType": "Club softball",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "url": "https://www.frostelitesports.com/about-our-program",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "College recruiting guidance",
+       "serviceType": "College recruiting prep",
+       "provider": {
+        "@id": "https://www.frostelitesports.com/#organization"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.frostelitesports.com/#website",
+   "url": "https://www.frostelitesports.com/",
+   "name": "Frost Elite Sports",
+   "publisher": {
+    "@id": "https://www.frostelitesports.com/#organization"
+   },
+   "inLanguage": "en-US"
+  },
+  {
+   "@type": [
+    "AboutPage",
+    "FAQPage"
+   ],
+   "@id": "https://www.frostelitesports.com/about-our-program#webpage",
+   "url": "https://www.frostelitesports.com/about-our-program",
+   "name": "About Our Softball & Baseball Program | Frost Elite Sports",
+   "description": "How Frost Elite trains: position-specific hitting, pitching, catching and defense, club teams, and college recruiting prep in Damascus, Oregon. FAQ inside.",
+   "isPartOf": {
+    "@id": "https://www.frostelitesports.com/#website"
+   },
+   "about": {
+    "@id": "https://www.frostelitesports.com/#organization"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.frostelitesports.com/assets/img/og-image.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "inLanguage": "en-US",
+   "breadcrumb": {
+    "@id": "https://www.frostelitesports.com/about-our-program#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Where is Frost Elite Sports located?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Frost Elite Sports trains at 14041 SE Scooter Ln, Damascus, OR 97089, in Clackamas County on the southeast side of the Portland metro area. Some team tryouts and camps are held at Clackamas High School."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does Frost Elite offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Private and small-group training in hitting, pitching, catching and defense; youth club softball teams from 10U to 18U; recruiting video sessions; and college recruiting guidance for families."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What ages are the club softball teams?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Frost Elite fields youth club softball teams at 10U, 12U, 14U, 16U and 18U, with eight teams in all for the 2026–2027 season."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you train baseball players?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The club teams are softball, but private training is available for both softball and baseball players. Owner and head coach Landon Frost played college baseball at Corban University."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who are the coaches?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Frost Elite was founded by Landon and Samantha Frost. Landon, the owner and head coach, was a four-year starting outfielder at Corban University and won the Cascade Conference Golden Glove Award. Samantha, a pitching specialist, was a four-time Pitcher of the Year at Clackamas High School and is now the school's head softball coach. Each team also has its own coaching staff."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I book a lesson?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Book online through the Frost Elite scheduling page: choose a service, coach and time, then confirm. You can also call or text (541) 521-4224."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do tryouts work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tryouts are held by age group before each season and posted on the Events page and Facebook. Tryouts for the 2026–2027 season ran July 27 to August 6 at Clackamas High School. Athletes who can't attend can call Landon Frost at (541) 521-4224 to set up a private evaluation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Have Frost Elite athletes played in college?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. 65+ Frost Elite athletes have committed to college programs at every level, including NCAA Division I schools such as the University of Portland, New Mexico State University and Florida International University, plus Division II, Division III, NAIA and junior college programs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I contact Frost Elite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Call or text (541) 521-4224 or email frostelitesports@gmail.com. Updates are posted on Facebook and Instagram at @frostelite2.0."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://www.frostelitesports.com/about-our-program#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.frostelitesports.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "About Our Program",
+     "item": "https://www.frostelitesports.com/about-our-program"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.frostelitesports.com/coaches#landon-frost",
+   "name": "Landon Frost",
+   "jobTitle": "Owner & Head Coach",
+   "url": "https://www.frostelitesports.com/coaches",
+   "worksFor": {
+    "@id": "https://www.frostelitesports.com/#organization"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.frostelitesports.com/coaches#samantha-frost",
+   "name": "Samantha Frost",
+   "jobTitle": "Founder, Head Coach & Pitching Specialist",
+   "url": "https://www.frostelitesports.com/coaches",
+   "worksFor": {
+    "@id": "https://www.frostelitesports.com/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- /SEO:jsonld -->
 </head>
 
 <body>
@@ -985,6 +1351,57 @@ body::before {
 
     <div style="display:flex; justify-content:center; margin-top:3rem;" class="reveal">
       <a href="/book-an-appointment" class="btn btn-primary">Go to Online Booking →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (also marked up as FAQPage in the JSON-LD above) -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="kicker" style="margin-bottom:1.5rem;">Common Questions</div>
+        <h2 class="display section-title">Frequently Asked <em>Questions.</em></h2>
+      </div>
+      <p class="section-lead reveal">Quick answers for athletes and families about training, teams, tryouts, and where to find us.</p>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item" open>
+        <summary><h3>Where is Frost Elite Sports located?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Frost Elite Sports trains at 14041 SE Scooter Ln, Damascus, OR 97089, in Clackamas County on the southeast side of the Portland metro area. Some team tryouts and camps are held at Clackamas High School.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>What does Frost Elite offer?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Private and small-group training in hitting, pitching, catching and defense; youth club softball teams from 10U to 18U; recruiting video sessions; and college recruiting guidance for families.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>What ages are the club softball teams?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Frost Elite fields youth club softball teams at 10U, 12U, 14U, 16U and 18U, with eight teams in all for the 2026–2027 season.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Do you train baseball players?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Yes. The club teams are softball, but private training is available for both softball and baseball players. Owner and head coach Landon Frost played college baseball at Corban University.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Who are the coaches?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Frost Elite was founded by Landon and Samantha Frost. Landon, the owner and head coach, was a four-year starting outfielder at Corban University and won the Cascade Conference Golden Glove Award. Samantha, a pitching specialist, was a four-time Pitcher of the Year at Clackamas High School and is now the school&#x27;s head softball coach. Each team also has its own coaching staff.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>How do I book a lesson?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Book online through the Frost Elite scheduling page: choose a service, coach and time, then confirm. You can also call or text (541) 521-4224.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>How do tryouts work?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Tryouts are held by age group before each season and posted on the Events page and Facebook. Tryouts for the 2026–2027 season ran July 27 to August 6 at Clackamas High School. Athletes who can&#x27;t attend can call Landon Frost at (541) 521-4224 to set up a private evaluation.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Have Frost Elite athletes played in college?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Yes. 65+ Frost Elite athletes have committed to college programs at every level, including NCAA Division I schools such as the University of Portland, New Mexico State University and Florida International University, plus Division II, Division III, NAIA and junior college programs.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>How do I contact Frost Elite?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Call or text (541) 521-4224 or email frostelitesports@gmail.com. Updates are posted on Facebook and Instagram at @frostelite2.0.</p>
+      </details>
     </div>
   </div>
 </section>
